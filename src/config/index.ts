@@ -4,6 +4,9 @@ dotenv.config({ path: path.join(process.cwd(), ".env") });
 
 export default {
   ip_address: process.env.IP,
+  // Address the server binds to. Public cloud IPs (e.g. AWS EC2) are not on the
+  // machine's own interface, so binding to IP would fail; 0.0.0.0 listens on all.
+  host: process.env.HOST || "0.0.0.0",
   port: process.env.PORT,
   database_url: process.env.DATABASE_URL,
   node_env: process.env.NODE_ENV,
