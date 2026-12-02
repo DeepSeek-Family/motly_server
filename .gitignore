@@ -21,3 +21,8 @@ rule.md/
 
 
 TDI-bruno-rest-devpack-aqc-car-feature-TDIDEVPACK-83
+
+# security
+.env.*
+!.env.example
+.tmp
