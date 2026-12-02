@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "main": "app.ts",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "start": "node dist/server.js",
+    "dev": "node init && ts-node-dev --respawn --transpile-only src/server.ts",
+    "prestart": "node scripts/security-check.js",
+    "start": "node init && node dist/server.js",
     "format": "prettier . --write",
-    "build": "tsc",
+    "prebuild": "node scripts/security-check.js",
+    "build": "node init && tsc",
+    "security:check": "node scripts/security-check.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Abdur Razzak",
